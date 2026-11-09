@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sling and Bandaging Techniques — 30-Item Quiz</title>
+<style>
+:root{--red:#9d1c27;--gold:#e5b94f;--ink:#252525;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header{background:linear-gradient(120deg,#75131d,var(--red));color:white;padding:25px 18px;text-align:center}
+header h1{margin:0 0 5px;font-size:clamp(22px,4vw,32px)}header p{margin:0}
+main{max-width:850px;margin:24px auto;padding:0 14px}.panel{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 18px #00000012;margin-bottom:18px}
+label{display:block;font-weight:700;margin:12px 0 5px}input{width:100%;padding:12px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+button{border:0;border-radius:8px;padding:12px 18px;background:var(--red);color:white;font-weight:700;font-size:16px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--red)}
+.question{font-size:19px;font-weight:700;margin:18px 0}.option{display:block;padding:12px;border:1px solid #ddd;border-radius:9px;margin:9px 0;cursor:pointer}.option:hover{background:#fff8e7}.option input{width:auto;margin-right:9px}
+.progress{height:9px;background:#eee;border-radius:9px;overflow:hidden;margin:14px 0}.progress div{height:100%;background:var(--gold);width:0}
+.hidden{display:none}.muted{color:#666;font-size:14px}.feedback{padding:12px;background:#f8f1dc;border-left:4px solid var(--gold);border-radius:6px;margin:8px 0 18px}.result{font-size:22px;font-weight:700;color:var(--red)}
+footer{text-align:center;color:#666;font-size:12px;padding:20px}
+</style></head>
+<body>
+<header><h1>SLING AND BANDAGING TECHNIQUES</h1><p>30-Item Situational Multiple-Choice Quiz · 30 Minutes</p></header>
+<main>
+<section id="start" class="panel">
+<h2>Quiz Instructions</h2>
+<ul><li>Enter your complete name and email address before starting.</li><li>This quiz contains 30 multiple-choice questions. Choose the single best answer.</li><li>You have 30 minutes. The quiz advances one question at a time; previous questions cannot be reopened.</li><li>Your answers will be submitted automatically when the timer reaches zero.</li><li>After submission, your score and answer explanations will be displayed.</li><li>One attempt is enforced on this browser/device using local storage. This is not a server-side identity restriction.</li></ul>
+<label for="student">Complete Name</label><input id="student" autocomplete="name" placeholder="Enter your complete name">
+<label for="email">Email Address</label><input id="email" type="email" autocomplete="email" placeholder="Enter your email address">
+<p id="startError" class="muted"></p><button id="begin">Start Quiz</button>
+<p class="muted">Content is based on the supplied “NCLCHN1 – Sling and Bandaging” presentation. Questions focus on the definitions, purposes, types, application patterns, and warning signs described in the slides.</p>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="meta"><span id="counter">Question 1 of 30</span><span>Time remaining: <span id="timer">30:00</span></span></div>
+<div class="progress"><div id="bar"></div></div>
+<div id="question" class="question"></div><div id="options"></div>
+<p class="muted">Select one answer. Your response is recorded when you continue.</p>
+<button id="next">Next Question</button>
+</section>
+<section id="results" class="panel hidden"><h2>Quiz Results</h2><p id="studentResult"></p><p class="result" id="score"></p><p id="remark"></p><div id="review"></div></section>
+</main><footer>Learning activity · Sling and Bandaging Techniques</footer>
+<script>
+const questions = [
+{q:"A nurse applies a strip of material to support and immobilize an injured wrist. Which term best describes this material?",o:["Dressing","Bandage","Splint","Adhesive strip"],a:1,e:"A bandage is a strip of material used mainly to support and immobilize a body part."},
+{q:"A patient has a wound dressing that keeps slipping. What is the most appropriate purpose of applying a bandage?",o:["To retain the dressing in place","To cleanse the wound","To close the wound edges","To remove dead tissue"],a:0,e:"One purpose of a bandage is to secure and hold a dressing in position."},
+{q:"A patient has bleeding from an extremity. Which use of a bandage is relevant to this situation?",o:["Correcting posture","Applying pressure to help control hemorrhage","Increasing joint movement","Warming the extremity"],a:1,e:"The presentation lists applying pressure to stop bleeding and prevent or control hemorrhage as uses of bandages."},
+{q:"A nurse needs to keep a splint in position over an injured limb. Which material is appropriate for this purpose?",o:["Bandage","Cotton ball alone","Thermometer","Skin cleanser"],a:0,e:"Bandages may be used to retain splints in place."},
+{q:"Which bandage is made from a triangular piece of cloth and has a base, a point, and two ends?",o:["Roller bandage","Triangular bandage","Adhesive strip","Gauze pad"],a:1,e:"The slides describe triangular bandages as having a base, point, and ends."},
+{q:"A nurse needs a bandage that stretches and conforms around a body part. Which type is described as having this quality?",o:["Crape bandage","Nonelastic cotton roller","Adhesive strip","Rigid splint"],a:0,e:"The presentation describes crape bandage as a woven gauze type with stretching quality."},
+{q:"Which bandage is lightly woven cotton and is often used to retain dressings on fingers, hands, toes, feet, ears, eyes, and the head?",o:["Gauze/cotton bandage","Adhesive tape","Triangular bandage only","Elastic compression bandage"],a:0,e:"The slides identify gauze/cotton bandages for retaining dressings on these body areas."},
+{q:"A nurse is securing the end of a roller bandage. Which item may be used according to the presentation?",o:["Tape, metal clips, or a safety pin","A needle inserted into the skin","A tight knot over the wound","A paper label"],a:0,e:"The circular-turn instructions say to secure the end with tape, metal clips, or a safety pin over an uninjured area."},
+{q:"A nurse is bandaging a wrist, which has a fairly uniform circumference. Which roller-bandage pattern is most appropriate?",o:["Reverse spiral","Simple spiral","Recurrent turn","Heel lock"],a:1,e:"A simple spiral is used for parts of uniform thickness, such as the wrist or finger."},
+{q:"When applying a simple spiral bandage, how should each turn relate to the previous turn?",o:["Leave a wide gap","Overlap the previous turn","Cross at right angles only","Remain completely separate"],a:1,e:"The slides state that each turn of a simple spiral overlaps the previous turn."},
+{q:"A nurse is bandaging a forearm whose thickness varies. Which technique helps prevent gaping and keeps the bandage smooth?",o:["Circular only","Reverse spiral","Adhesive strip","Triangular sling"],a:1,e:"Reverse spiral is used where thickness varies, such as the legs and forearms; turns are reversed as necessary to prevent gaping."},
+{q:"A patient has an injured elbow. Which bandaging pattern is identified in the presentation for joints such as the elbow and knee?",o:["Figure of eight","Simple spiral only","Circular only","Recurrent only"],a:0,e:"The figure-of-eight pattern is used for elbow and knee joints."},
+{q:"How is a figure-of-eight bandage formed?",o:["By making two loops or oblique turns over a joint, alternately ascending and descending","By wrapping only in parallel circles","By tying a single knot over the joint","By making one straight turn from distal to proximal"],a:0,e:"The figure-of-eight pattern uses two loops or oblique turns that alternately ascend and descend to cover the part."},
+{q:"A nurse needs to bandage a shoulder joint. Which pattern is specifically listed as suitable?",o:["Spica","Simple spiral","Circular turn only","Recurrent turn"],a:0,e:"Spica is a form of figure-of-eight bandage and is listed for joints such as the shoulder, groin, and thumb."},
+{q:"What distinguishes a spica from an ordinary figure-of-eight bandage?",o:["It uses a larger turn than the other","It never overlaps","It is made only of adhesive tape","It is used only on fingers"],a:0,e:"The presentation states that in a spica, one turn is larger than the other."},
+{q:"A nurse begins a bandage and wants to anchor it securely. Which turn is chiefly used for anchoring and terminating bandages?",o:["Circular turn","Reverse spiral","Spica","Heel lock"],a:0,e:"Circular turns are used chiefly to anchor and terminate bandages."},
+{q:"When applying a circular turn, how should successive turns be placed?",o:["Each turn directly covers the previous turn","Each turn leaves half its width uncovered","Each turn crosses the previous at 90 degrees","Each turn is tied separately"],a:0,e:"The circular-turn instructions state that each turn directly covers the previous turn."},
+{q:"For a spiral turn on a fairly uniform cylindrical part, what angle is recommended in the presentation?",o:["About 10 degrees","About 30 degrees","About 60 degrees","About 90 degrees"],a:1,e:"The slides describe continuing spiral turns at about a 30-degree angle."},
+{q:"For the spiral turn described in the presentation, approximately how much of the previous turn should each new turn overlap?",o:["One-quarter","One-third","Two-thirds","The entire width plus extra"],a:2,e:"The presentation instructs that each spiral turn overlap the preceding one by two-thirds of the bandage width."},
+{q:"A nurse notices that a patient's fingers become blue and cold after bandaging. What should the nurse suspect?",o:["The bandage may be too tight","The bandage is perfectly applied","The dressing is too small","The patient is healing normally"],a:0,e:"Blue or pale color and coldness of the extremity are listed warning signs that a bandage is too tight."},
+{q:"Which finding is another warning sign that a bandage is too tight?",o:["Warm fingers with normal sensation","Tingling or loss of sensation","Normal movement","Pink nail beds"],a:1,e:"Tingling or loss of sensation is listed among the signs of an overly tight bandage."},
+{q:"A patient cannot move the toes after a lower-limb bandage is applied. What is the best interpretation?",o:["This is an expected effect of every bandage","The bandage may be too tight and circulation or nerve function may be compromised","The bandage should be tightened further","The patient should walk immediately"],a:1,e:"Inability to move fingers or toes is listed as a sign that the bandage is too tight."},
+{q:"Which group contains only warning signs of a bandage that is too tight?",o:["Blue nail beds, cold extremity, tingling","Warm skin, normal movement, pink nails","Mild itch, dry skin, normal sensation","Normal color, warmth, and movement"],a:0,e:"The presentation lists blue nail/toenail color, pale or blue skin, tingling or sensory loss, coldness, and inability to move digits."},
+{q:"A nurse is choosing a bandage to provide compression. Which type is specifically described as providing compression?",o:["Elastic roller bandage","Adhesive strip","Triangular cloth only","Nonelastic cotton roller"],a:0,e:"The slides identify elastic roller bandages as providing compression."},
+{q:"Which type of bandage may be used to secure a bandage in place and comes in varieties such as paper and dermatologic tape?",o:["Adhesive tape","Crape bandage","Triangular bandage","Elastic roller"],a:0,e:"The presentation describes adhesive tape as being used to secure bandages and notes different types, including paper and dermatologic."},
+{q:"A patient has a small cut that needs a dressing secured over it. Which item is described as useful for small cuts?",o:["Adhesive strips","Spica bandage","Reverse spiral","Shoulder sling"],a:0,e:"The slides describe adhesive strips as useful for small cuts, combining a dressing and a bandage."},
+{q:"Which bandage is described as lightly woven cotton and frequently used to retain wound dressings?",o:["Gauze/cotton bandage","Orthopedic bandage","Adhesive tape","Elastic compression bandage"],a:0,e:"The presentation identifies gauze/cotton bandages as lightly woven cotton material often used to retain dressings."},
+{q:"A nurse is applying a bandage to a body part with a uniform circumference, such as the upper arm or upper leg. Which technique is recommended?",o:["Spiral turns","Reverse spiral only","Recurrent turns only","Heel lock"],a:0,e:"Spiral turns are used to bandage cylindrical parts that are fairly uniform in circumference, such as the upper arm and upper leg."},
+{q:"Which statement best describes the purpose of bandaging an injured joint?",o:["To restrict movement and provide support or rest","To increase movement at the joint","To replace the need for assessment","To guarantee that no swelling will occur"],a:0,e:"The slides list providing support and rest, and restricting movement or immobilizing an injured joint, as purposes of bandaging."},
+{q:"A nurse finishes a bandage and plans to secure its end. Where should tape, clips, or a safety pin be placed?",o:["Over an uninjured area","Directly into the wound","Over a bony prominence under pressure","Across the patient's fingernail"],a:0,e:"The presentation specifically says to secure the end over an uninjured area."}
+];
+let index=0, answers=[], remaining=30*60, interval=null, submitted=false, name="",email="";
+const $=id=>document.getElementById(id);
+function start(){name=$("student").value.trim();email=$("email").value.trim();if(!name||!email||!$("email").checkValidity()){$("startError").textContent="Please enter your complete name and a valid email address.";return}
+if(localStorage.getItem("slingBandagingAttempt")){$("startError").textContent="An attempt has already been recorded on this browser/device.";return}
+$("start").classList.add("hidden");$("quiz").classList.remove("hidden");render();interval=setInterval(()=>{remaining--;let m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("timer").textContent=m+":"+s;if(remaining<=0)finish(true)},1000)}
+function render(){$("counter").textContent="Question "+(index+1)+" of "+questions.length;$("bar").style.width=(index/questions.length*100)+"%";$("question").textContent=questions[index].q;$("options").innerHTML=questions[index].o.map((v,i)=>'<label class="option"><input type="radio" name="answer" value="'+i+'"> '+String.fromCharCode(65+i)+'. '+v+'</label>').join("");$("next").textContent=index===questions.length-1?"Submit Quiz":"Next Question"}
+function advance(){const chosen=document.querySelector('input[name="answer"]:checked');if(!chosen){alert("Please select an answer before continuing.");return}answers[index]=Number(chosen.value);if(index===questions.length-1){finish(false);return}index++;render()}
+function finish(timeout){if(submitted)return;submitted=true;clearInterval(interval);const chosen=document.querySelector('input[name="answer"]:checked');if(chosen&&answers[index]===undefined)answers[index]=Number(chosen.value);localStorage.setItem("slingBandagingAttempt",JSON.stringify({name,email,date:new Date().toISOString()}));let score=0;questions.forEach((q,i)=>{if(answers[i]===q.a)score++});$("quiz").classList.add("hidden");$("results").classList.remove("hidden");$("studentResult").textContent=name+" · "+email+(timeout?" · Automatically submitted when time expired":"");$("score").textContent="Score: "+score+" / "+questions.length+" ("+Math.round(score/questions.length*100)+"%)";$("remark").textContent=score>=24?"Excellent work.":score>=18?"Good effort. Review the explanations below.":"Please review the lesson and explanations below."; $("review").innerHTML=questions.map((q,i)=>'<div class="feedback"><b>'+(i+1)+'. '+q.q+'</b><p>Your answer: '+(answers[i]===undefined?"Not answered":String.fromCharCode(65+answers[i])+". "+q.o[answers[i]])+'<br>Correct answer: <b>'+String.fromCharCode(65+q.a)+". "+q.o[q.a]+'</b></p><p>'+q.e+'</p></div>').join("")}
+$("begin").addEventListener("click",start);$("next").addEventListener("click",advance);
+</script></body></html>
